@@ -278,7 +278,7 @@ main > .fusion { margin-top: clamp(48px, 7vw, 84px); }
 .speech-popup-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .speech-popup-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .speech-popup-watch { display: inline-block; margin-top: 18px; padding: 14px 26px; border-radius: 999px; background: #c8102e; color: #fff; font-size: 18px; font-weight: 800; text-decoration: none; }
-.speech-popup-note { margin: 10px 0 0; color: #cfd8ea; font-size: 14px; }
+.speech-popup-note { margin: 12px 0 0; color: #e6edf9; font-size: 18px; font-weight: 700; }
 body.speech-popup-open { overflow: hidden; }
 body.speech-popup-open .music-player { visibility: hidden; }
 
@@ -315,7 +315,7 @@ body.speech-popup-open .music-player { visibility: hidden; }
 }
 
 /* Mobile speech popup: fit one phone screen, big sound button */
-.speech-sound-button { display: block; width: min(400px, 100%); min-height: 60px; margin: 16px auto 0; padding: 16px 20px; border: 0; border-radius: 999px; background: #c8102e; color: #fff; font: inherit; font-size: 20px; font-weight: 800; cursor: pointer; box-shadow: 0 10px 28px rgba(0,0,0,.4); }
+.speech-sound-button { display: block; width: min(440px, 100%); min-height: 76px; margin: 16px auto 0; padding: 20px 24px; border: 0; border-radius: 999px; background: #c8102e; color: #fff; font: inherit; font-size: 25px; font-weight: 800; cursor: pointer; box-shadow: 0 10px 28px rgba(0,0,0,.4); }
 .speech-loading { position: absolute; inset: auto 0 0; padding: 10px; background: rgba(0,0,0,.65); color: #fff; font-size: 15px; font-weight: 700; pointer-events: none; }
 .speech-loading[hidden] { display: none; }
 .speech-popup-close { z-index: 2; min-height: 48px; }
@@ -325,5 +325,5 @@ body.speech-popup-open .music-player { visibility: hidden; }
   .speech-popup-card h2 { font-size: 28px; }
   .speech-popup-meta { margin-bottom: 12px; font-size: 15px; }
   .speech-popup-frame-vertical { width: min(400px, 100%, calc((100dvh - 340px) * 0.5625)); min-width: 180px; }
-  .speech-sound-button { font-size: 19px; }
+  .speech-sound-button { font-size: 23px; min-height: 72px; }
 }
