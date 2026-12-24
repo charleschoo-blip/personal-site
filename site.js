@@ -199,3 +199,29 @@ const bgTracks = [
     }
   }
 }
+
+// Speech popup on the home page: opens automatically, once per session.
+// While it is open the background music stays out of the way.
+{
+  const popup = document.getElementById("speech-popup");
+  if (popup) {
+    let seen = false;
+    try { seen = sessionStorage.getItem("speechPopup") === "seen"; } catch {}
+    if (!seen) {
+      const frame = popup.querySelector("iframe");
+      const close = () => {
+        popup.hidden = true;
+        document.body.classList.remove("speech-popup-open");
+        if (frame) frame.removeAttribute("src");
+        try { sessionStorage.setItem("speechPopup", "seen"); } catch {}
+      };
+      popup.hidden = false;
+      document.body.classList.add("speech-popup-open");
+      if (frame && frame.dataset.src) frame.src = frame.dataset.src;
+      popup.querySelector(".speech-popup-close").addEventListener("click", close);
+      popup.addEventListener("click", (event) => { if (event.target === popup) close(); });
+      document.addEventListener("keydown", (event) => { if (event.key === "Escape" && !popup.hidden) close(); });
+      popup.querySelector(".speech-popup-close").focus();
+    }
+  }
+}
