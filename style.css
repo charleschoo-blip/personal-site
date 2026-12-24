@@ -56,7 +56,7 @@ img { max-width: 100%; }
 .site-header a { color: #fff; text-decoration: none; padding: 10px 0; }
 .site-header a:hover, .site-header [aria-current] { text-decoration: underline; }
 .name { font-size: 20px; font-weight: 700; }
-nav { display: flex; gap: 24px; }
+nav { display: flex; gap: clamp(16px, 4vw, 24px); }
 
 .hero { background: var(--red); color: #fff; padding: clamp(28px, 5vw, 56px) var(--gutter) clamp(36px, 5vw, 56px); }
 .hero p { margin: 20px 0 0; max-width: 46ch; font-size: 19px; }
@@ -80,9 +80,17 @@ nav { display: flex; gap: 24px; }
 main > .section:last-child { padding-bottom: clamp(48px, 7vw, 84px); }
 .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: 16px 40px; }
 .section p:last-child { margin-bottom: 0; }
-.policies { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 56px; margin-top: 28px; }
-.policies article { padding: 24px 0 28px; border-top: 2px solid var(--red); }
+.policies { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 32px; margin-top: 28px; }
+.policies img { display: block; width: 100%; height: auto; margin-bottom: 18px; border-bottom: 4px solid var(--red); }
 .policies p { margin-top: 8px; color: var(--muted); }
+.lead { margin: 10px 0 0; color: var(--muted); }
+.videos { margin: 24px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+.videos li { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 20px; padding: 20px; background: var(--navy); color: #cfd8ea; border-radius: 4px; }
+.videos a { color: #fff; font-weight: 600; line-height: 1.45; text-decoration: none; }
+.videos a::before { content: ""; display: block; width: 48px; height: 34px; margin-bottom: 16px; border-radius: 8px; background: conic-gradient(from 240deg at 100% 50%, #fff 60deg, transparent 0) 18px 50% / 14px 16px no-repeat var(--red); }
+.videos a::after { content: ""; position: absolute; inset: 0; }
+.videos a:hover { text-decoration: underline; }
+.videos time { font-size: 15px; }
 .principles { margin: 0; padding: 0; list-style: none; display: grid; gap: 20px; }
 .principles p { margin: 2px 0 0; color: var(--muted); }
 .greeting { display: block; width: 100%; max-width: 240px; height: auto; margin-top: 16px; border-radius: 4px; }
