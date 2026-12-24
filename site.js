@@ -90,16 +90,16 @@ document.getElementById("share").addEventListener("click", async () => {
     let seen = false;
     try { seen = sessionStorage.getItem("speechPopup") === "seen"; } catch {}
     if (!seen) {
-      const frame = popup.querySelector("iframe");
+      const frame = popup.querySelector("video");
       const close = () => {
         popup.hidden = true;
         document.body.classList.remove("speech-popup-open");
-        if (frame) frame.removeAttribute("src");
+        if (frame) frame.pause();
         try { sessionStorage.setItem("speechPopup", "seen"); } catch {}
       };
       popup.hidden = false;
       document.body.classList.add("speech-popup-open");
-      if (frame && frame.dataset.src) frame.src = frame.dataset.src;
+      if (frame) { frame.muted = true; frame.play().catch(() => {}); }
       popup.querySelector(".speech-popup-close").addEventListener("click", close);
       popup.addEventListener("click", (event) => { if (event.target === popup) close(); });
       document.addEventListener("keydown", (event) => { if (event.key === "Escape" && !popup.hidden) close(); });
