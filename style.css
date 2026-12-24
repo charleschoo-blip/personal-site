@@ -385,3 +385,23 @@ body{line-height:1.75}
   .meet img{max-width:min(280px,82vw)}
   .scene{min-height:320px}
 }
+
+/* 저화질 사진 축소: 표시 폭이 원본(4:5 크롭 후 유효 폭 포함)을 넘지 않게 제한 */
+.mid-photo{max-width:160px}
+.mid-photo:has(img[alt="젊은 시절의 주현철"]){max-width:120px}
+.family-photos{max-width:340px}
+.highlight-gallery figure{max-width:165px}
+.meet{grid-template-columns:100px minmax(0,1fr)}
+.meet img{width:100px;max-width:100px;aspect-ratio:4/5;object-fit:cover;object-position:50% 50%;margin:0 auto}
+.with-photo{grid-template-columns:minmax(0,1fr) 240px}
+.portrait{width:240px}
+@media(max-width:760px){
+  .mid-photo{max-width:min(150px,52vw)}
+  .mid-photo:has(img[alt="젊은 시절의 주현철"]){max-width:min(120px,44vw)}
+  .family-photos{max-width:min(320px,86vw)}
+  .highlight-gallery figure{max-width:160px}
+  .meet{grid-template-columns:minmax(0,1fr)}
+  .meet img{width:min(100px,34vw);max-width:100px}
+  .with-photo{grid-template-columns:minmax(0,1fr)}
+  .portrait{width:200px}
+}
