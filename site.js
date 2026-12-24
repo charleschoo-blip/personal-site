@@ -57,40 +57,61 @@ if (song) {
   }
 }
 
-// Classical music on the home page: silent on the opening screen, where the
-// speech video is. It starts when the visitor reaches the music section
-// (or presses the play button), then tracks play in order and loop.
-// Browsers may still block sound until the visitor interacts with the page;
-// in that case the first click, tap or key press after reaching the section
-// starts it.
-const musicSection = document.getElementById("music");
-const tracks = musicSection ? [...musicSection.querySelectorAll("audio")] : [];
-if (tracks.length) {
-  const titles = tracks.map((audio) => audio.closest("li")?.querySelector("h3")?.textContent ?? "");
+// Background music: 품격 있는 미래를 향한 음악.
+// The opening screen belongs to the speech video, so the home page stays
+// silent until the visitor reaches the music section or presses play.
+// On every other page the music starts by itself (browsers may require a
+// first click/tap/key press before allowing sound; then it starts then),
+// tracks follow one another and loop, and the track and position carry
+// over when moving between pages.
+const bgTracks = [
+  { title: "베토벤, 교향곡 9번 4악장 ‘환희의 송가’", src: "https://upload.wikimedia.org/wikipedia/commons/d/da/PMLP01607-Symphony_No.9%2C_Op.125_%28Beethoven%2C_Ludwig_van%29%2C_IV_Presto.ogg" },
+  { title: "베르디, ‘히브리 노예들의 합창’ (Va, pensiero)", src: "https://upload.wikimedia.org/wikipedia/commons/5/50/ICBSA_Verdi_-_Nabucco%2C_Va_pensiero.ogg" },
+  { title: "헨델, ‘할렐루야’ 합창", src: "https://upload.wikimedia.org/wikipedia/commons/0/00/The_National_Chorus_of_Korea_-_Handel%27s_Messiah%2C_HWV_56_-_XLIV._Hallelujah.ogg" },
+  { title: "슈베르트, ‘아베 마리아’", src: "https://upload.wikimedia.org/wikipedia/commons/6/6f/Franz_Schubert_-_Ellens_dritter_Gesang.oga" },
+  { title: "바흐, ‘예수, 인간 소망의 기쁨’", src: "https://upload.wikimedia.org/wikipedia/commons/2/27/Bach%2C_BWV_147%2C_10._Jesus_bleibet_meine_Freude.ogg" },
+  { title: "푸치니, ‘공주는 잠 못 이루고’ (Nessun dorma)", src: "https://upload.wikimedia.org/wikipedia/commons/0/03/%27Nessun_Dorma%27%2C_Aureliano_Pertile%2C_1927.ogg" },
+];
+{
+  const isHome = /(^|\/)(index\.html)?$/.test(location.pathname);
+  const store = {
+    get() { try { return JSON.parse(sessionStorage.getItem("bgmusic") || "{}"); } catch { return {}; } },
+    set(value) { try { sessionStorage.setItem("bgmusic", JSON.stringify(value)); } catch {} },
+  };
+  const saved = store.get();
+  let current = Math.min(Math.max(saved.track || 0, 0), bgTracks.length - 1);
+  let userOff = saved.off === true;
+  let started = false;
+
+  const audio = new Audio();
+  audio.preload = "auto";
+  audio.volume = 0.55;
+  audio.src = bgTracks[current].src;
+  if (saved.position > 0) {
+    audio.addEventListener("loadedmetadata", () => {
+      if (saved.position < audio.duration - 2) audio.currentTime = saved.position;
+    }, { once: true });
+  }
+
   const player = document.createElement("div");
   player.className = "music-player";
-  player.innerHTML = '<button type="button" class="music-toggle" aria-pressed="false">▶ 음악 듣기</button><span class="music-now" role="status"></span>';
+  player.innerHTML = '<button type="button" class="music-toggle" aria-pressed="false">▶ 배경음악</button><button type="button" class="music-next" aria-label="다음 곡">⏭</button><span class="music-now" role="status"></span>';
   document.body.append(player);
   const toggle = player.querySelector(".music-toggle");
   const now = player.querySelector(".music-now");
-  let current = 0;
-  let started = false;     // sound is actually playing (or has played)
-  let userStopped = false; // visitor paused it; do not restart on clicks
-  let switching = false;   // pausing other tracks while changing track
-  let sectionReached = false; // visitor has scrolled to the music section
 
+  const save = () => store.set({ track: current, position: Math.floor(audio.currentTime || 0), off: userOff });
   const update = () => {
-    const playing = tracks.some((audio) => !audio.paused && !audio.muted);
-    toggle.textContent = playing ? "⏸ 음악 멈추기" : "▶ 음악 듣기";
+    const playing = !audio.paused && !audio.muted;
+    toggle.textContent = playing ? "⏸ 배경음악 멈추기" : "▶ 배경음악 듣기";
     toggle.setAttribute("aria-pressed", String(playing));
-    toggle.classList.toggle("attention", !started && !userStopped);
-    now.textContent = playing ? titles[current] : "";
-    tracks.forEach((audio, index) => {
-      audio.closest("li")?.classList.toggle("playing", index === current && playing);
+    toggle.classList.toggle("attention", !started && !userOff && !isHome);
+    now.textContent = playing ? bgTracks[current].title : "";
+    document.querySelectorAll("#music .track-list li").forEach((li, index) => {
+      li.classList.toggle("playing", index === current && playing);
     });
   };
 
-  // Never let the party song and the classical music play together.
   const stopPartySong = () => {
     const songBox = document.querySelector("#song .song-box");
     songBox?.querySelector("iframe")?.remove();
@@ -99,103 +120,82 @@ if (tracks.length) {
     if (songOpen) songOpen.hidden = false;
   };
 
-  const playTrack = async (index, autoplay = false) => {
-    switching = true;
-    current = index;
-    const audio = tracks[current];
-    tracks.forEach((other) => { if (other !== audio) other.pause(); });
-    audio.preload = "auto";
-    audio.volume = 0.8;
-    audio.muted = false;
+  const armFirstInteraction = () => {
+    const start = (event) => {
+      if (started || userOff) return;
+      if (event.target.closest?.(".music-player, #song")) return;
+      disarm();
+      play();
+    };
+    const disarm = () => {
+      document.removeEventListener("pointerdown", start, true);
+      document.removeEventListener("touchstart", start, true);
+      document.removeEventListener("keydown", start, true);
+    };
+    document.addEventListener("pointerdown", start, { capture: true, passive: true });
+    document.addEventListener("touchstart", start, { capture: true, passive: true });
+    document.addEventListener("keydown", start, { capture: true });
+  };
+
+  const play = async () => {
     try {
       await audio.play();
       started = true;
-      userStopped = false;
+      userOff = false;
       stopPartySong();
     } catch {
-      // Sound-on autoplay is blocked. Try muted autoplay, then unmute;
-      // if the browser still refuses, wait for the first interaction.
-      let audible = false;
-      if (autoplay) {
-        try {
-          audio.muted = true;
-          await audio.play();
-          await new Promise((resolve) => setTimeout(resolve, 300));
-          audio.muted = false;
-          await new Promise((resolve) => setTimeout(resolve, 300));
-          audible = !audio.paused && !audio.muted;
-        } catch { audible = false; }
-      }
-      if (audible) {
-        started = true;
-        userStopped = false;
-        stopPartySong();
-      } else {
-        audio.pause();
-        audio.muted = false;
-        audio.currentTime = 0;
-        started = false;
-        if (sectionReached) armFirstInteraction();
-      }
-    } finally {
-      switching = false;
-      update();
+      // Sound-on autoplay blocked: wait for the first interaction.
+      armFirstInteraction();
     }
+    update();
   };
 
-  const firstInteraction = (event) => {
-    if (started || userStopped) return;
-    // The player's own button, the track controls and the party-song
-    // button handle themselves; anything else starts the music.
-    if (event.target.closest?.(".music-player, #music audio, #song")) return;
-    disarmFirstInteraction();
-    playTrack(current);
-  };
-  const armFirstInteraction = () => {
-    document.addEventListener("pointerdown", firstInteraction, { capture: true, passive: true });
-    document.addEventListener("touchstart", firstInteraction, { capture: true, passive: true });
-    document.addEventListener("keydown", firstInteraction, { capture: true });
-  };
-  const disarmFirstInteraction = () => {
-    document.removeEventListener("pointerdown", firstInteraction, { capture: true });
-    document.removeEventListener("touchstart", firstInteraction, { capture: true });
-    document.removeEventListener("keydown", firstInteraction, { capture: true });
+  const playTrack = (index) => {
+    current = ((index % bgTracks.length) + bgTracks.length) % bgTracks.length;
+    audio.src = bgTracks[current].src;
+    save();
+    play();
   };
 
-  tracks.forEach((audio, index) => {
-    audio.addEventListener("play", () => {
-      current = index;
-      if (!audio.muted) { started = true; userStopped = false; stopPartySong(); }
-      update();
-    });
-    audio.addEventListener("pause", () => {
-      if (!switching && index === current && !audio.ended && started) userStopped = true;
-      update();
-    });
-    audio.addEventListener("ended", () => playTrack((index + 1) % tracks.length));
-  });
+  audio.addEventListener("play", () => { started = true; userOff = false; stopPartySong(); update(); });
+  audio.addEventListener("pause", () => { save(); update(); });
+  audio.addEventListener("ended", () => playTrack(current + 1));
+  audio.addEventListener("timeupdate", () => { if (Math.floor(audio.currentTime) % 5 === 0) save(); });
+  addEventListener("pagehide", save);
 
   toggle.addEventListener("click", () => {
-    disarmFirstInteraction();
-    const audio = tracks[current];
     if (!audio.paused && !audio.muted) {
-      userStopped = true;
+      userOff = true;
       audio.pause();
+      save();
       update();
     } else {
-      userStopped = false;
-      playTrack(current);
+      userOff = false;
+      play();
     }
+  });
+  player.querySelector(".music-next").addEventListener("click", () => { userOff = false; playTrack(current + 1); });
+  document.querySelectorAll("#music .track-list li").forEach((li, index) => {
+    li.addEventListener("click", () => { userOff = false; playTrack(index); });
   });
 
   update();
-  // Start only once the music section comes into view, not on arrival.
-  const observer = new IntersectionObserver((entries) => {
-    if (entries.some((entry) => entry.isIntersecting)) {
-      sectionReached = true;
-      observer.disconnect();
-      if (!started && !userStopped) playTrack(current, true);
+  if (!userOff) {
+    if (!isHome) {
+      // Other pages: background music from arrival.
+      play();
+    } else {
+      // Home: silent over the speech video; start at the music section.
+      const section = document.getElementById("music");
+      if (section) {
+        const observer = new IntersectionObserver((entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            observer.disconnect();
+            if (!started && !userOff) play();
+          }
+        }, { threshold: 0.2 });
+        observer.observe(section);
+      }
     }
-  }, { threshold: 0.2 });
-  observer.observe(musicSection);
+  }
 }
