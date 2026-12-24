@@ -76,7 +76,9 @@ def main():
     for page, limit in (("index.html", ON_HOME), ("videos.html", None)):
         text = (ROOT / page).read_text("utf-8")
         text = fill(text, "own", cards(own[:limit]))
-        pages[page] = fill(text, "guest", cards(data["guest_videos"][:limit]))
+        if page == "videos.html":
+            text = fill(text, "guest", cards(data["guest_videos"]))
+        pages[page] = text
     for page, text in pages.items():
         (ROOT / page).write_text(text, "utf-8")
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", "utf-8")

@@ -3,8 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>연락처 – 주현철</title>
-  <meta name="description" content="주현철에게 메시지를 보냅니다.">
+  <title>함께하기 – 주현철</title>
+  <meta name="description" content="주현철에게 정책 제안, 강연, 취재 문의를 보냅니다.">
+  <link rel="canonical" href="https://charleschoo-blip.github.io/personal-site/contact.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="주현철">
+  <meta property="og:title" content="함께하기 – 주현철">
+  <meta property="og:description" content="주현철에게 정책 제안, 강연, 취재 문의를 보냅니다.">
+  <meta property="og:url" content="https://charleschoo-blip.github.io/personal-site/contact.html">
+  <meta property="og:image" content="https://charleschoo-blip.github.io/personal-site/images/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <script src="site.js" defer></script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="fonts.css">
   <link rel="stylesheet" href="style.css">
@@ -15,16 +25,19 @@
   <header class="site-header">
     <a class="name" href="index.html">주현철</a>
     <nav aria-label="주 메뉴">
-      <a href="index.html">홈</a>
       <a href="about.html">소개</a>
+      <a href="index.html#policy">정책</a>
+      <a href="columns.html">칼럼</a>
+      <a href="interviews.html">인터뷰</a>
       <a href="videos.html">영상</a>
-      <a href="contact.html" aria-current="page">연락처</a>
+      <a href="news.html">보도</a>
+      <a class="join" href="contact.html" aria-current="page">함께하기</a>
     </nav>
   </header>
 
   <main id="main">
     <section class="hero">
-      <h1>연락처</h1>
+      <h1>함께하기</h1>
       <p>정책 제안, 강연, 취재 문의를 보내 주십시오. 이메일 주소는 <a href="mailto:charleschoo@gmail.com">charleschoo@gmail.com</a>입니다.</p>
     </section>
 
@@ -57,6 +70,15 @@
   </main>
 
   <footer class="site-footer">
+    <div class="spread">
+      <p>이 홈페이지를 주변에 알려 주십시오.</p>
+      <div class="actions">
+        <button type="button" id="share">링크 공유하기</button>
+        <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fcharleschoo-blip.github.io%2Fpersonal-site%2F">페이스북에 공유</a>
+        <a href="https://www.youtube.com/channel/UCrKHclI1zX4YrxhYAMVsUkw">유튜브 채널</a>
+      </div>
+      <p id="share-status" role="status"></p>
+    </div>
     <p>© 2026 주현철</p>
     <p><a href="mailto:charleschoo@gmail.com">charleschoo@gmail.com</a></p>
   </footer>
