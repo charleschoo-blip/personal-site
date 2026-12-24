@@ -45,7 +45,9 @@ if (song) {
     open.focus();
   });
   // On phones the player would cover the page, so it waits for the button.
-  if (!turnedOff() && matchMedia("(min-width: 761px)").matches) {
+  // The classical music below takes precedence on the home page, so the party
+  // song waits for its button there instead of starting at the same time.
+  if (!turnedOff() && !document.getElementById("music") && matchMedia("(min-width: 761px)").matches) {
     show();
     document.addEventListener("click", (event) => {
       if (!song.contains(event.target)) {
@@ -53,4 +55,137 @@ if (song) {
       }
     }, { once: true });
   }
+}
+
+// Classical music on the home page: start as soon as the browser allows.
+// Browsers block sound before the visitor interacts with the page, so this
+// tries to autoplay, then falls back to starting on the first click, tap or
+// key press anywhere on the page. Tracks play in order and loop.
+const musicSection = document.getElementById("music");
+const tracks = musicSection ? [...musicSection.querySelectorAll("audio")] : [];
+if (tracks.length) {
+  const titles = tracks.map((audio) => audio.closest("li")?.querySelector("h3")?.textContent ?? "");
+  const player = document.createElement("div");
+  player.className = "music-player";
+  player.innerHTML = '<button type="button" class="music-toggle" aria-pressed="false">▶ 음악 듣기</button><span class="music-now" role="status"></span>';
+  document.body.append(player);
+  const toggle = player.querySelector(".music-toggle");
+  const now = player.querySelector(".music-now");
+  let current = 0;
+  let started = false;     // sound is actually playing (or has played)
+  let userStopped = false; // visitor paused it; do not restart on clicks
+  let switching = false;   // pausing other tracks while changing track
+
+  const update = () => {
+    const playing = tracks.some((audio) => !audio.paused && !audio.muted);
+    toggle.textContent = playing ? "⏸ 음악 멈추기" : "▶ 음악 듣기";
+    toggle.setAttribute("aria-pressed", String(playing));
+    toggle.classList.toggle("attention", !started && !userStopped);
+    now.textContent = playing ? titles[current] : "";
+    tracks.forEach((audio, index) => {
+      audio.closest("li")?.classList.toggle("playing", index === current && playing);
+    });
+  };
+
+  // Never let the party song and the classical music play together.
+  const stopPartySong = () => {
+    const songBox = document.querySelector("#song .song-box");
+    songBox?.querySelector("iframe")?.remove();
+    if (songBox) songBox.hidden = true;
+    const songOpen = document.querySelector("#song .song-open");
+    if (songOpen) songOpen.hidden = false;
+  };
+
+  const playTrack = async (index, autoplay = false) => {
+    switching = true;
+    current = index;
+    const audio = tracks[current];
+    tracks.forEach((other) => { if (other !== audio) other.pause(); });
+    audio.preload = "auto";
+    audio.volume = 0.8;
+    audio.muted = false;
+    try {
+      await audio.play();
+      started = true;
+      userStopped = false;
+      stopPartySong();
+    } catch {
+      // Sound-on autoplay is blocked. Try muted autoplay, then unmute;
+      // if the browser still refuses, wait for the first interaction.
+      let audible = false;
+      if (autoplay) {
+        try {
+          audio.muted = true;
+          await audio.play();
+          await new Promise((resolve) => setTimeout(resolve, 300));
+          audio.muted = false;
+          await new Promise((resolve) => setTimeout(resolve, 300));
+          audible = !audio.paused && !audio.muted;
+        } catch { audible = false; }
+      }
+      if (audible) {
+        started = true;
+        userStopped = false;
+        stopPartySong();
+      } else {
+        audio.pause();
+        audio.muted = false;
+        audio.currentTime = 0;
+        started = false;
+        armFirstInteraction();
+      }
+    } finally {
+      switching = false;
+      update();
+    }
+  };
+
+  const firstInteraction = (event) => {
+    if (started || userStopped) return;
+    // The player's own button, the track controls and the party-song
+    // button handle themselves; anything else starts the music.
+    if (event.target.closest?.(".music-player, #music audio, #song")) return;
+    disarmFirstInteraction();
+    playTrack(current);
+  };
+  const armFirstInteraction = () => {
+    document.addEventListener("pointerdown", firstInteraction, { capture: true, passive: true });
+    document.addEventListener("touchstart", firstInteraction, { capture: true, passive: true });
+    document.addEventListener("keydown", firstInteraction, { capture: true });
+  };
+  const disarmFirstInteraction = () => {
+    document.removeEventListener("pointerdown", firstInteraction, { capture: true });
+    document.removeEventListener("touchstart", firstInteraction, { capture: true });
+    document.removeEventListener("keydown", firstInteraction, { capture: true });
+  };
+
+  tracks.forEach((audio, index) => {
+    audio.addEventListener("play", () => {
+      current = index;
+      if (!audio.muted) { started = true; userStopped = false; stopPartySong(); }
+      update();
+    });
+    audio.addEventListener("pause", () => {
+      if (!switching && index === current && !audio.ended && started) userStopped = true;
+      update();
+    });
+    audio.addEventListener("ended", () => playTrack((index + 1) % tracks.length));
+  });
+
+  toggle.addEventListener("click", () => {
+    disarmFirstInteraction();
+    const audio = tracks[current];
+    if (!audio.paused && !audio.muted) {
+      userStopped = true;
+      audio.pause();
+      update();
+    } else {
+      userStopped = false;
+      playTrack(current);
+    }
+  });
+
+  tracks[0].preload = "auto";
+  update();
+  playTrack(0, true);
 }

@@ -228,3 +228,24 @@ main > .fusion { margin-top: clamp(48px, 7vw, 84px); }
   .policies, .split, .music { grid-template-columns: minmax(0, 1fr); }
   .fusion { overflow-x: clip; }
 }
+
+
+/* Classical music player: fixed, easy to see, starts on first interaction */
+.music-player { position: fixed; left: 16px; bottom: 16px; z-index: 4; display: flex; align-items: center; gap: 10px; max-width: calc(100vw - 32px); }
+.music-toggle { background: #c4121f; color: #fff; border: 0; border-radius: 999px; font-weight: 700; box-shadow: 0 4px 18px rgba(0, 0, 0, .35), 0 0 0 1px #fff; white-space: nowrap; }
+.music-toggle.attention { animation: music-pulse 1.6s ease-in-out infinite; }
+@keyframes music-pulse {
+  0%, 100% { box-shadow: 0 4px 18px rgba(0, 0, 0, .35), 0 0 0 1px #fff; }
+  50% { box-shadow: 0 4px 18px rgba(0, 0, 0, .35), 0 0 0 6px rgba(196, 18, 31, .45); }
+}
+.music-now { background: rgba(20, 31, 61, .94); color: #fff; padding: 8px 14px; border-radius: 999px; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 340px; }
+.music-now:empty { display: none; }
+.music li.playing { border-top: 2px solid #c4121f; }
+.music li.playing h3 { color: #c4121f; }
+@media (max-width: 760px) {
+  .music-player { left: 12px; bottom: 12px; }
+  .music-now { max-width: 34vw; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .music-toggle.attention { animation: none; }
+}
