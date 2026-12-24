@@ -82,28 +82,23 @@ document.getElementById("share").addEventListener("click", async () => {
   }
 }
 
-// Speech popup on the home page: opens automatically, once per session.
+// Speech popup on the home page: opens automatically on every visit.
 // While it is open the background music stays out of the way.
 {
   const popup = document.getElementById("speech-popup");
-  if (popup) {
-    let seen = false;
-    try { seen = sessionStorage.getItem("speechPopup") === "seen"; } catch {}
-    if (!seen) {
-      const frame = popup.querySelector("video");
-      const close = () => {
-        popup.hidden = true;
-        document.body.classList.remove("speech-popup-open");
-        if (frame) frame.pause();
-        try { sessionStorage.setItem("speechPopup", "seen"); } catch {}
-      };
-      popup.hidden = false;
-      document.body.classList.add("speech-popup-open");
-      if (frame) { frame.muted = true; frame.play().catch(() => {}); }
-      popup.querySelector(".speech-popup-close").addEventListener("click", close);
-      popup.addEventListener("click", (event) => { if (event.target === popup) close(); });
-      document.addEventListener("keydown", (event) => { if (event.key === "Escape" && !popup.hidden) close(); });
-      popup.querySelector(".speech-popup-close").focus();
-    }
+  if (popup && !popup.dataset.wired) {
+    popup.dataset.wired = "1";
+    const frame = popup.querySelector("video");
+    const close = () => {
+      popup.hidden = true;
+      document.body.classList.remove("speech-popup-open");
+      if (frame) frame.pause();
+    };
+    popup.hidden = false;
+    document.body.classList.add("speech-popup-open");
+    if (frame) { frame.muted = true; frame.play().catch(() => {}); }
+    popup.querySelector(".speech-popup-close").addEventListener("click", close);
+    popup.addEventListener("click", (event) => { if (event.target === popup) close(); });
+    document.addEventListener("keydown", (event) => { if (event.key === "Escape" && !popup.hidden) close(); });
   }
 }
