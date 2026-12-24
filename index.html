@@ -15,10 +15,10 @@
   <meta property="og:image" content="https://charleschoo-blip.github.io/personal-site/images/share.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <script src="site.js?v=20261224b" defer></script>
-  <script src="speech-video.js?v=20261224c" defer></script>
+  <script src="speech-video.js?v=20261224d" defer></script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="fonts.css">
-  <link rel="stylesheet" href="style.css?v=20261224b">
+  <link rel="stylesheet" href="style.css?v=20261224d">
 </head>
 <body>
   <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -28,8 +28,9 @@
       <p class="speech-popup-kicker">국민 앞에 서는 연설</p>
       <h2>주현철 연설</h2>
       <p class="speech-popup-meta">자유민주주의 · 시장경제 · 법치국가 대한민국</p>
-      <div class="speech-popup-frame speech-popup-frame-vertical"><video title="주현철 연설 영상" data-speech-video data-autoplay muted controls playsinline preload="auto"></video></div>
-      <p class="speech-popup-note">소리를 켜려면 영상 아래 볼륨 버튼을 눌러 주십시오.</p>
+      <div class="speech-popup-frame speech-popup-frame-vertical"><video title="주현철 연설 영상" data-speech-video data-autoplay muted controls playsinline preload="auto" poster="images/profile.jpg"></video><div class="speech-loading" data-speech-loading>연설 영상을 불러오는 중입니다…</div></div>
+      <button type="button" class="speech-sound-button" id="speech-sound-button">🔊 소리 켜고 연설 듣기</button>
+      <p class="speech-popup-note">휴대폰에서는 위 버튼을 누르면 소리가 나옵니다.</p>
     </div>
   </div>
   <script>
@@ -48,6 +49,19 @@
       popup.querySelector(".speech-popup-close").addEventListener("click", close);
       popup.addEventListener("click", function (event) { if (event.target === popup) close(); });
       document.addEventListener("keydown", function (event) { if (event.key === "Escape" && !popup.hidden) close(); });
+      var soundButton = document.getElementById("speech-sound-button");
+      if (soundButton && frame) {
+        soundButton.addEventListener("click", function () {
+          frame.muted = false;
+          frame.volume = 1;
+          var p = frame.play();
+          if (p) p.catch(function () {});
+          soundButton.textContent = "🔊 연설 소리가 켜졌습니다";
+        });
+        frame.addEventListener("volumechange", function () {
+          if (!frame.muted && frame.volume > 0) soundButton.textContent = "🔊 연설 소리가 켜졌습니다";
+        });
+      }
       if (frame) { frame.muted = true; var p = frame.play(); if (p) p.catch(function () {}); }
     })();
   </script>
