@@ -162,6 +162,14 @@ nav { flex-wrap: wrap; align-items: center; }
 .opening .solid { background: #fff; color: #c4121f; }
 .opening .button:hover { text-decoration: underline; }
 .opening :focus-visible, .scene :focus-visible, .site-footer :focus-visible { outline-color: #fff; }
+.opening-media { display: flex; align-items: center; justify-content: center; padding: clamp(28px, 5vw, 56px) clamp(20px, 4vw, 44px); background: var(--navy, #141f3d); }
+.speech { width: min(560px, 100%); margin: 0; }
+.speech-frame { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #000; border: 1px solid rgba(255,255,255,.35); border-radius: 6px; box-shadow: 0 18px 44px rgba(0,0,0,.35); }
+.speech-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.speech figcaption { display: grid; gap: 4px; margin-top: 16px; color: #fff; }
+.speech figcaption strong { font-size: clamp(20px, 2.4vw, 28px); letter-spacing: -0.02em; }
+.speech figcaption span { color: #cfd8ea; }
+.speech figcaption a { color: #fff; font-weight: 700; }
 .opening-photo { display: flex; align-items: flex-end; justify-content: center; padding-top: 40px; background: #fff; }
 .opening-photo img { display: block; width: 330px; height: auto; }
 .section .meta { margin: 0 0 6px; color: var(--muted); font-size: 15px; }

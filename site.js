@@ -57,10 +57,12 @@ if (song) {
   }
 }
 
-// Classical music on the home page: start as soon as the browser allows.
-// Browsers block sound before the visitor interacts with the page, so this
-// tries to autoplay, then falls back to starting on the first click, tap or
-// key press anywhere on the page. Tracks play in order and loop.
+// Classical music on the home page: silent on the opening screen, where the
+// speech video is. It starts when the visitor reaches the music section
+// (or presses the play button), then tracks play in order and loop.
+// Browsers may still block sound until the visitor interacts with the page;
+// in that case the first click, tap or key press after reaching the section
+// starts it.
 const musicSection = document.getElementById("music");
 const tracks = musicSection ? [...musicSection.querySelectorAll("audio")] : [];
 if (tracks.length) {
@@ -75,6 +77,7 @@ if (tracks.length) {
   let started = false;     // sound is actually playing (or has played)
   let userStopped = false; // visitor paused it; do not restart on clicks
   let switching = false;   // pausing other tracks while changing track
+  let sectionReached = false; // visitor has scrolled to the music section
 
   const update = () => {
     const playing = tracks.some((audio) => !audio.paused && !audio.muted);
@@ -132,7 +135,7 @@ if (tracks.length) {
         audio.muted = false;
         audio.currentTime = 0;
         started = false;
-        armFirstInteraction();
+        if (sectionReached) armFirstInteraction();
       }
     } finally {
       switching = false;
@@ -185,7 +188,14 @@ if (tracks.length) {
     }
   });
 
-  tracks[0].preload = "auto";
   update();
-  playTrack(0, true);
+  // Start only once the music section comes into view, not on arrival.
+  const observer = new IntersectionObserver((entries) => {
+    if (entries.some((entry) => entry.isIntersecting)) {
+      sectionReached = true;
+      observer.disconnect();
+      if (!started && !userStopped) playTrack(current, true);
+    }
+  }, { threshold: 0.2 });
+  observer.observe(musicSection);
 }
