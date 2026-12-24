@@ -353,3 +353,17 @@ body.speech-popup-open .music-player { visibility: hidden; }
   .meet img { max-width: min(360px, 88vw); }
   .hero-photo img { width: min(260px, 72vw); }
 }
+
+/* 정리: 품격 있는 대선 사이트형 절제 */
+body{line-height:1.75}
+.section{padding:clamp(56px,7vw,88px) var(--gutter)}
+.section h2{font-size:clamp(30px,3.6vw,42px);line-height:1.25;letter-spacing:-.03em;margin-bottom:20px}
+.section .lead{max-width:62ch;line-height:1.8}
+.mid-photo{max-width:340px;margin:40px auto}
+.mid-photo img{aspect-ratio:4/5;object-fit:cover;border-radius:6px}
+.mid-photo figcaption,.family-photos figcaption{margin-top:12px;font-size:14px;color:var(--muted);text-align:center}
+.family-photos{max-width:460px;margin:40px auto}
+.highlight-gallery{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;max-width:1080px}
+.highlight-gallery img{aspect-ratio:4/5}
+.scene{min-height:min(46vh,420px);margin-top:0}
+@media(max-width:900px){.highlight-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
