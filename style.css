@@ -281,3 +281,8 @@ main > .fusion { margin-top: clamp(48px, 7vw, 84px); }
 .speech-popup-note { margin: 10px 0 0; color: #cfd8ea; font-size: 14px; }
 body.speech-popup-open { overflow: hidden; }
 body.speech-popup-open .music-player { visibility: hidden; }
+
+/* Party song background player (other pages; home stays silent) */
+.party-player { flex-wrap: wrap; }
+.party-box { width: 240px; background: #141f3d; box-shadow: 0 0 0 1px #fff; order: 3; }
+.party-box iframe { display: block; width: 240px; height: 200px; border: 0; }

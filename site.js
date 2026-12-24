@@ -14,189 +14,71 @@ document.getElementById("share").addEventListener("click", async () => {
   }
 });
 
-// Party song on the home page, from the party's official YouTube channel.
-// Browsers block sound until the visitor clicks, so the first click starts it.
-// YouTube requires the player to stay visible while it plays.
-const song = document.getElementById("song");
-if (song) {
-  const open = song.querySelector(".song-open");
-  const box = song.querySelector(".song-box");
-  const remember = (value) => { try { localStorage.setItem("song", value); } catch {} };
-  const turnedOff = () => { try { return localStorage.getItem("song") === "off"; } catch { return false; } };
-  let frame;
-  const show = () => {
-    if (frame) return;
-    frame = document.createElement("iframe");
-    frame.title = "국민의힘 당가 새로운 내일로";
-    frame.allow = "autoplay; encrypted-media";
-    frame.referrerPolicy = "strict-origin-when-cross-origin";
-    frame.src = "https://www.youtube-nocookie.com/embed/9BvjNucXj94?autoplay=1&loop=1&playlist=9BvjNucXj94&playsinline=1&enablejsapi=1";
-    box.prepend(frame);
-    box.hidden = false;
-    open.hidden = true;
-  };
-  open.addEventListener("click", () => { remember("on"); show(); });
-  song.querySelector(".song-close").addEventListener("click", () => {
-    remember("off");
-    frame.remove();
-    frame = null;
-    box.hidden = true;
-    open.hidden = false;
-    open.focus();
-  });
-  // On phones the player would cover the page, so it waits for the button.
-  // The classical music below takes precedence on the home page, so the party
-  // song waits for its button there instead of starting at the same time.
-  if (!turnedOff() && !document.getElementById("music") && matchMedia("(min-width: 761px)").matches) {
-    show();
-    document.addEventListener("click", (event) => {
-      if (!song.contains(event.target)) {
-        frame?.contentWindow.postMessage('{"event":"command","func":"playVideo","args":[]}', "*");
-      }
-    }, { once: true });
-  }
-}
-
-// Background music: 품격 있는 미래를 향한 음악.
-// The opening screen belongs to the speech video, so the home page stays
-// silent until the visitor reaches the music section or presses play.
-// On every other page the music starts by itself (browsers may require a
-// first click/tap/key press before allowing sound; then it starts then),
-// tracks follow one another and loop, and the track and position carry
-// over when moving between pages.
-const bgTracks = [
-  { title: "베토벤, 교향곡 9번 4악장 ‘환희의 송가’", src: "https://upload.wikimedia.org/wikipedia/commons/d/da/PMLP01607-Symphony_No.9%2C_Op.125_%28Beethoven%2C_Ludwig_van%29%2C_IV_Presto.ogg" },
-  { title: "베르디, ‘히브리 노예들의 합창’ (Va, pensiero)", src: "https://upload.wikimedia.org/wikipedia/commons/5/50/ICBSA_Verdi_-_Nabucco%2C_Va_pensiero.ogg" },
-  { title: "헨델, ‘할렐루야’ 합창", src: "https://upload.wikimedia.org/wikipedia/commons/0/00/The_National_Chorus_of_Korea_-_Handel%27s_Messiah%2C_HWV_56_-_XLIV._Hallelujah.ogg" },
-  { title: "슈베르트, ‘아베 마리아’", src: "https://upload.wikimedia.org/wikipedia/commons/6/6f/Franz_Schubert_-_Ellens_dritter_Gesang.oga" },
-  { title: "바흐, ‘예수, 인간 소망의 기쁨’", src: "https://upload.wikimedia.org/wikipedia/commons/2/27/Bach%2C_BWV_147%2C_10._Jesus_bleibet_meine_Freude.ogg" },
-  { title: "푸치니, ‘공주는 잠 못 이루고’ (Nessun dorma)", src: "https://upload.wikimedia.org/wikipedia/commons/0/03/%27Nessun_Dorma%27%2C_Aureliano_Pertile%2C_1927.ogg" },
-];
+// Background music: 국민의힘 당가 '새로운 내일로' (official YouTube channel).
+// The home page stays silent so the speech popup comes first; on every
+// other page the party song plays as background music and loops.
+// Browsers block sound until the visitor interacts, so if autoplay is
+// blocked it starts on the first click/tap/key press. YouTube requires
+// the player to stay visible while it plays.
 {
   const isHome = /(^|\/)(index\.html)?$/.test(location.pathname);
-  const store = {
-    get() { try { return JSON.parse(sessionStorage.getItem("bgmusic") || "{}"); } catch { return {}; } },
-    set(value) { try { sessionStorage.setItem("bgmusic", JSON.stringify(value)); } catch {} },
-  };
-  const saved = store.get();
-  let current = Math.min(Math.max(saved.track || 0, 0), bgTracks.length - 1);
-  let userOff = saved.off === true;
-  let started = false;
-
-  const audio = new Audio();
-  audio.preload = "auto";
-  audio.volume = 0.55;
-  audio.src = bgTracks[current].src;
-  if (saved.position > 0) {
-    audio.addEventListener("loadedmetadata", () => {
-      if (saved.position < audio.duration - 2) audio.currentTime = saved.position;
-    }, { once: true });
-  }
-
-  const player = document.createElement("div");
-  player.className = "music-player";
-  player.innerHTML = '<button type="button" class="music-toggle" aria-pressed="false">▶ 배경음악</button><button type="button" class="music-next" aria-label="다음 곡">⏭</button><span class="music-now" role="status"></span>';
-  document.body.append(player);
-  const toggle = player.querySelector(".music-toggle");
-  const now = player.querySelector(".music-now");
-
-  const save = () => store.set({ track: current, position: Math.floor(audio.currentTime || 0), off: userOff });
-  const update = () => {
-    const playing = !audio.paused && !audio.muted;
-    toggle.textContent = playing ? "⏸ 배경음악 멈추기" : "▶ 배경음악 듣기";
-    toggle.setAttribute("aria-pressed", String(playing));
-    toggle.classList.toggle("attention", !started && !userOff && !isHome);
-    now.textContent = playing ? bgTracks[current].title : "";
-    document.querySelectorAll("#music .track-list li").forEach((li, index) => {
-      li.classList.toggle("playing", index === current && playing);
+  if (!isHome) {
+    let userOff = false;
+    try { userOff = sessionStorage.getItem("partySong") === "off"; } catch {}
+    const player = document.createElement("div");
+    player.className = "music-player party-player";
+    player.innerHTML = '<button type="button" class="music-toggle" aria-pressed="false">▶ 당가 듣기</button><span class="music-now" role="status"></span>';
+    const box = document.createElement("div");
+    box.className = "party-box";
+    box.hidden = true;
+    player.append(box);
+    document.body.append(player);
+    const toggle = player.querySelector(".music-toggle");
+    const now = player.querySelector(".music-now");
+    let frame = null;
+    let playing = false;
+    const update = () => {
+      toggle.textContent = playing ? "⏸ 당가 멈추기" : "▶ 당가 듣기";
+      toggle.setAttribute("aria-pressed", String(playing));
+      toggle.classList.toggle("attention", !playing && !userOff);
+      now.textContent = playing ? "국민의힘 당가 ‘새로운 내일로’" : "";
+    };
+    const command = (func) => frame?.contentWindow?.postMessage(JSON.stringify({event:"command",func,args:[]}), "*");
+    const show = () => {
+      if (!frame) {
+        frame = document.createElement("iframe");
+        frame.title = "국민의힘 당가 새로운 내일로";
+        frame.allow = "autoplay; encrypted-media";
+        frame.referrerPolicy = "strict-origin-when-cross-origin";
+        frame.src = "https://www.youtube-nocookie.com/embed/9BvjNucXj94?autoplay=1&loop=1&playlist=9BvjNucXj94&playsinline=1&enablejsapi=1";
+        box.prepend(frame);
+      }
+      box.hidden = false;
+      playing = true;
+      update();
+    };
+    const start = () => { userOff = false; try { sessionStorage.setItem("partySong","on"); } catch {} show(); command("playVideo"); };
+    toggle.addEventListener("click", () => {
+      if (playing) {
+        userOff = true; playing = false;
+        try { sessionStorage.setItem("partySong","off"); } catch {}
+        command("pauseVideo"); box.hidden = true; update();
+      } else start();
     });
-  };
-
-  const stopPartySong = () => {
-    const songBox = document.querySelector("#song .song-box");
-    songBox?.querySelector("iframe")?.remove();
-    if (songBox) songBox.hidden = true;
-    const songOpen = document.querySelector("#song .song-open");
-    if (songOpen) songOpen.hidden = false;
-  };
-
-  const armFirstInteraction = () => {
-    const start = (event) => {
-      if (started || userOff) return;
-      if (event.target.closest?.(".music-player, #song")) return;
-      disarm();
-      play();
-    };
-    const disarm = () => {
-      document.removeEventListener("pointerdown", start, true);
-      document.removeEventListener("touchstart", start, true);
-      document.removeEventListener("keydown", start, true);
-    };
-    document.addEventListener("pointerdown", start, { capture: true, passive: true });
-    document.addEventListener("touchstart", start, { capture: true, passive: true });
-    document.addEventListener("keydown", start, { capture: true });
-  };
-
-  const play = async () => {
-    try {
-      await audio.play();
-      started = true;
-      userOff = false;
-      stopPartySong();
-    } catch {
-      // Sound-on autoplay blocked: wait for the first interaction.
-      armFirstInteraction();
+    if (!userOff) {
+      show();
+      const first = (event) => {
+        if (event.target.closest?.(".music-player")) return;
+        document.removeEventListener("pointerdown", first, true);
+        document.removeEventListener("touchstart", first, true);
+        document.removeEventListener("keydown", first, true);
+        if (!userOff) { show(); command("playVideo"); }
+      };
+      document.addEventListener("pointerdown", first, {capture:true, passive:true});
+      document.addEventListener("touchstart", first, {capture:true, passive:true});
+      document.addEventListener("keydown", first, {capture:true});
     }
     update();
-  };
-
-  const playTrack = (index) => {
-    current = ((index % bgTracks.length) + bgTracks.length) % bgTracks.length;
-    audio.src = bgTracks[current].src;
-    save();
-    play();
-  };
-
-  audio.addEventListener("play", () => { started = true; userOff = false; stopPartySong(); update(); });
-  audio.addEventListener("pause", () => { save(); update(); });
-  audio.addEventListener("ended", () => playTrack(current + 1));
-  audio.addEventListener("timeupdate", () => { if (Math.floor(audio.currentTime) % 5 === 0) save(); });
-  addEventListener("pagehide", save);
-
-  toggle.addEventListener("click", () => {
-    if (!audio.paused && !audio.muted) {
-      userOff = true;
-      audio.pause();
-      save();
-      update();
-    } else {
-      userOff = false;
-      play();
-    }
-  });
-  player.querySelector(".music-next").addEventListener("click", () => { userOff = false; playTrack(current + 1); });
-  document.querySelectorAll("#music .track-list li").forEach((li, index) => {
-    li.addEventListener("click", () => { userOff = false; playTrack(index); });
-  });
-
-  update();
-  if (!userOff) {
-    if (!isHome) {
-      // Other pages: background music from arrival.
-      play();
-    } else {
-      // Home: silent over the speech video; start at the music section.
-      const section = document.getElementById("music");
-      if (section) {
-        const observer = new IntersectionObserver((entries) => {
-          if (entries.some((entry) => entry.isIntersecting)) {
-            observer.disconnect();
-            if (!started && !userOff) play();
-          }
-        }, { threshold: 0.2 });
-        observer.observe(section);
-      }
-    }
   }
 }
 
