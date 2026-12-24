@@ -15,8 +15,8 @@ document.getElementById("share").addEventListener("click", async () => {
 });
 
 // Background music: 국민의힘 당가 '새로운 내일로' (official YouTube channel).
-// The home page stays silent so the speech popup comes first; on every
-// other page the party song plays as background music and loops.
+// The home page stays silent; on every other page the party song
+// plays as background music and loops.
 // Browsers block sound until the visitor interacts, so if autoplay is
 // blocked it starts on the first click/tap/key press. YouTube requires
 // the player to stay visible while it plays.
@@ -82,23 +82,3 @@ document.getElementById("share").addEventListener("click", async () => {
   }
 }
 
-// Speech popup on the home page: opens automatically on every visit.
-// While it is open the background music stays out of the way.
-{
-  const popup = document.getElementById("speech-popup");
-  if (popup && !popup.dataset.wired) {
-    popup.dataset.wired = "1";
-    const frame = popup.querySelector("video");
-    const close = () => {
-      popup.hidden = true;
-      document.body.classList.remove("speech-popup-open");
-      if (frame) frame.pause();
-    };
-    popup.hidden = false;
-    document.body.classList.add("speech-popup-open");
-    if (frame) { frame.muted = true; frame.play().catch(() => {}); }
-    popup.querySelector(".speech-popup-close").addEventListener("click", close);
-    popup.addEventListener("click", (event) => { if (event.target === popup) close(); });
-    document.addEventListener("keydown", (event) => { if (event.key === "Escape" && !popup.hidden) close(); });
-  }
-}

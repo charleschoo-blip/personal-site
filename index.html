@@ -14,93 +14,13 @@
   <meta property="og:url" content="https://charleschoo-blip.github.io/personal-site/">
   <meta property="og:image" content="https://charleschoo-blip.github.io/personal-site/images/share.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <script src="site.js?v=20261224b" defer></script>
-  <script src="speech-video.js?v=20261224e" defer></script>
+  <script src="site.js?v=20261224g" defer></script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="fonts.css">
   <link rel="stylesheet" href="style.css?v=20261224f">
 </head>
 <body>
   <a class="skip" href="#main">본문으로 건너뛰기</a>
-  <div class="speech-popup" id="speech-popup" role="dialog" aria-modal="true" aria-label="주현철 연설 영상">
-    <div class="speech-popup-card">
-      <button type="button" class="speech-popup-close" aria-label="연설 영상 닫기">✕ 닫기</button>
-      <p class="speech-popup-kicker">국민 앞에 서는 연설</p>
-      <h2>주현철 연설</h2>
-      <p class="speech-popup-meta">자유민주주의 · 시장경제 · 법치국가 대한민국</p>
-      <div class="speech-popup-frame speech-popup-frame-vertical"><video title="주현철 연설 영상" data-speech-video data-autoplay muted controls playsinline preload="auto" poster="images/profile.jpg"></video><div class="speech-loading" data-speech-loading>연설 영상을 불러오는 중입니다…</div></div>
-      <button type="button" class="speech-sound-button" id="speech-sound-button">🔊 소리 켜고 연설 듣기</button>
-      <p class="speech-popup-note">소리가 안 나오면 화면을 한 번 눌러 주십시오. 바로 소리가 켜집니다.</p>
-    </div>
-  </div>
-  <script>
-    // Open the speech popup immediately on every visit, independent of site.js caching.
-    (function () {
-      var popup = document.getElementById("speech-popup");
-      if (!popup) return;
-      popup.dataset.wired = "1";
-      document.body.classList.add("speech-popup-open");
-      var frame = popup.querySelector("video");
-      function close() {
-        popup.hidden = true;
-        document.body.classList.remove("speech-popup-open");
-        if (frame) frame.pause();
-      }
-      popup.querySelector(".speech-popup-close").addEventListener("click", close);
-      popup.addEventListener("click", function (event) { if (event.target === popup) close(); });
-      document.addEventListener("keydown", function (event) { if (event.key === "Escape" && !popup.hidden) close(); });
-      var soundButton = document.getElementById("speech-sound-button");
-      var soundDone = false;
-      function markSoundOn() {
-        soundDone = true;
-        if (soundButton) soundButton.textContent = "🔊 연설 소리가 켜졌습니다";
-      }
-      function turnSoundOn() {
-        if (!frame || popup.hidden) return;
-        frame.dataset.soundWanted = "1";
-        frame.muted = false;
-        frame.volume = 1;
-        var p = frame.play();
-        if (p) p.then(markSoundOn).catch(function () {});
-        else markSoundOn();
-      }
-      if (soundButton && frame) {
-        soundButton.addEventListener("click", turnSoundOn);
-        frame.addEventListener("volumechange", function () {
-          if (!frame.muted && frame.volume > 0 && !frame.paused) markSoundOn();
-        });
-        frame.addEventListener("playing", function () {
-          if (!frame.muted && frame.volume > 0) markSoundOn();
-        });
-      }
-      // Browsers usually block sound before any interaction. The first
-      // touch/click/keypress anywhere (except closing the popup) turns
-      // the speech sound on immediately, so elderly visitors do not
-      // have to hunt for the button.
-      function firstInteraction(event) {
-        if (popup.hidden || soundDone) return;
-        var t = event.target;
-        if (t === popup) return;
-        if (t && t.closest && t.closest(".speech-popup-close")) return;
-        turnSoundOn();
-      }
-      ["pointerdown", "touchstart", "click", "keydown"].forEach(function (ev) {
-        document.addEventListener(ev, firstInteraction, { passive: true });
-      });
-      // Try unmuted autoplay right away; speech-video.js retries once
-      // the video data has loaded and falls back to muted if blocked.
-      if (frame) {
-        frame.muted = false;
-        frame.volume = 1;
-        var p = frame.play();
-        if (p) p.then(markSoundOn).catch(function () {
-          frame.muted = true;
-          var p2 = frame.play();
-          if (p2) p2.catch(function () {});
-        });
-      }
-    })();
-  </script>
   <header class="site-header">
     <a class="name" href="index.html" aria-current="page">주현철</a>
     <nav aria-label="주 메뉴">
@@ -128,10 +48,6 @@
         <figure class="hero-photo">
           <img src="images/profile.jpg" width="286" height="389" alt="주현철 공식 프로필 사진" fetchpriority="high">
           <figcaption><strong>주현철</strong><span>AI·블록체인 미래 정책가</span></figcaption>
-        </figure>
-        <figure class="speech">
-          <div class="speech-frame speech-frame-vertical"><video title="주현철 연설 영상" data-speech-video muted controls playsinline preload="metadata"></video></div>
-          <figcaption><strong>국민 앞에 서는 연설</strong><span>자유민주주의 · 시장경제 · 법치국가 대한민국</span></figcaption>
         </figure>
       </div>
     </section>
