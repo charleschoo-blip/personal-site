@@ -1,60 +1,61 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Contact – Your Name</title>
-  <meta name="description" content="Send a message to Your Name.">
+  <title>연락처 – 주현철</title>
+  <meta name="description" content="주현철에게 메시지를 보냅니다.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="fonts.css">
   <link rel="stylesheet" href="style.css">
   <script src="contact.js" defer></script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
   <header class="site-header">
-    <a class="name" href="index.html">Your Name</a>
-    <nav aria-label="Main">
-      <a href="index.html">Home</a>
-      <a href="about.html">About</a>
-      <a href="contact.html" aria-current="page">Contact</a>
+    <a class="name" href="index.html">주현철</a>
+    <nav aria-label="주 메뉴">
+      <a href="index.html">홈</a>
+      <a href="about.html">소개</a>
+      <a href="contact.html" aria-current="page">연락처</a>
     </nav>
   </header>
 
   <main id="main">
     <section class="intro">
-      <h1>Contact</h1>
-      <p>Send me a message here, or email <a href="mailto:you@example.com">you@example.com</a>.</p>
+      <h1>연락처</h1>
+      <p>제안, 의견, 취재 문의를 보내 주십시오. 이메일 주소는 <a href="mailto:charleschoo@gmail.com">charleschoo@gmail.com</a>입니다.</p>
     </section>
 
-    <!-- Replace YOUR_FORM_ID with your Formspree form ID. See README.md. -->
-    <form id="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="post">
+    <!-- Until YOUR_FORM_ID is replaced, the form opens the visitor's email app. See README.md. -->
+    <form id="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="post" data-email="charleschoo@gmail.com">
       <div>
-        <label for="name">Name</label>
+        <label for="name">이름</label>
         <input id="name" name="name" autocomplete="name" required aria-describedby="name-error">
         <p class="error" id="name-error"></p>
       </div>
       <div>
-        <label for="email">Email</label>
+        <label for="email">이메일</label>
         <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error">
         <p class="error" id="email-error"></p>
       </div>
       <div>
-        <label for="message">Message</label>
+        <label for="message">메시지</label>
         <textarea id="message" name="message" required aria-describedby="message-error"></textarea>
         <p class="error" id="message-error"></p>
       </div>
       <!-- Hidden from people; bots that fill it in are filtered out. -->
       <div class="trap" aria-hidden="true">
-        <input name="_gotcha" tabindex="-1" autocomplete="off" aria-label="Leave empty">
+        <input name="_gotcha" tabindex="-1" autocomplete="off" aria-label="비워 두세요">
       </div>
-      <button type="submit">Send message</button>
+      <button type="submit">메시지 보내기</button>
       <p class="status" id="form-status" role="status"></p>
     </form>
   </main>
 
   <footer class="site-footer">
-    <p>© 2026 Your Name</p>
-    <p><a href="mailto:you@example.com">you@example.com</a></p>
+    <p>© 2026 주현철</p>
+    <p><a href="mailto:charleschoo@gmail.com">charleschoo@gmail.com</a></p>
   </footer>
 </body>
 </html>
