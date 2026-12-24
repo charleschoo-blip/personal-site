@@ -76,6 +76,7 @@ nav { display: flex; gap: 24px; }
 .intro p { margin: 20px 0 0; max-width: 54ch; font-size: 19px; color: var(--muted); }
 .with-photo { display: flex; justify-content: space-between; align-items: center; gap: 32px 48px; }
 .portrait { flex: none; width: 220px; height: auto; border-radius: 4px; }
+.greeting { display: block; width: 100%; max-width: 240px; height: auto; margin-top: 16px; border-radius: 4px; }
 .picture { display: block; width: 100%; height: clamp(220px, 38vw, 380px); }
 .section {
   display: grid;
