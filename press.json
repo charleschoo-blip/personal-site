@@ -1,0 +1,248 @@
+{
+  "keyword": "주현철",
+  "feeds": [
+    [
+      "파이낸스투데이",
+      "https://www.fntoday.co.kr/rss/allArticle.xml"
+    ],
+    [
+      "여성경제신문",
+      "https://www.womaneconomy.co.kr/rss/allArticle.xml"
+    ],
+    [
+      "펜앤마이크",
+      "https://www.pennmike.com/rss/allArticle.xml"
+    ],
+    [
+      "신아일보",
+      "https://www.shinailbo.co.kr/rss/allArticle.xml"
+    ],
+    [
+      "시민일보",
+      "https://www.siminilbo.co.kr/news/rss.php"
+    ]
+  ],
+  "skip": [
+    "사퇴",
+    "논란",
+    "막말",
+    "징계",
+    "고발",
+    "세브란스",
+    "국세청",
+    "인사]",
+    "부고"
+  ],
+  "items": [
+    {
+      "kind": "보도",
+      "outlet": "파이낸스투데이",
+      "date": "2026-11-21",
+      "title": "주현철 전 국민의힘 외신대변인 “한국 경제 위기 이미 시작…자본시장 실전 전문가 나서야”",
+      "url": "https://www.fntoday.co.kr/news/articleView.html?idxno=399578"
+    },
+    {
+      "kind": "보도",
+      "outlet": "파이낸스투데이",
+      "date": "2026-10-23",
+      "title": "주현철, “선관위 특검 중단 없이 진행돼야… 오세훈 재판 여파로 정치권 대격변”",
+      "url": "https://www.fntoday.co.kr/news/articleView.html?idxno=396043"
+    },
+    {
+      "kind": "보도",
+      "outlet": "파이낸스투데이",
+      "date": "2026-10-08",
+      "title": "박진영 국감서 터진 ‘페너미넌’ 논란…주현철 “국민 세금 투입하고 상표권은 JYP가?”",
+      "url": "https://www.fntoday.co.kr/news/articleView.html?idxno=394885"
+    },
+    {
+      "kind": "보도",
+      "outlet": "파이낸스투데이",
+      "date": "2026-10-02",
+      "title": "주현철, 미디어C 라이브서 “북한 DMZ 지뢰 도발은 명백한 남침… 안보 공백 심각” 비판",
+      "url": "https://www.fntoday.co.kr/news/articleView.html?idxno=394379"
+    },
+    {
+      "kind": "기고",
+      "outlet": "시민일보",
+      "date": "2026-09-16",
+      "title": "막혀버린 자본의 ‘하수도’를 뚫어야 대한민국이 산다",
+      "url": "https://www.siminilbo.co.kr/news/newsview.php?ncode=1160266370585879",
+      "quote": "한국의 대기업들은 이제 권력의 그늘과 기득권 카르텔에서 벗어나, 온전한 자신들의 경영 능력만으로 냉혹한 시장에서 살아남을 준비를 해야 한다."
+    },
+    {
+      "kind": "기고",
+      "outlet": "시민일보",
+      "date": "2026-09-03",
+      "title": "분노 아닌 책임이 필요한 때",
+      "url": "https://www.siminilbo.co.kr/news/newsview.php?ncode=1160269161228561",
+      "quote": "실패한 권력을 끌어내리는 힘은 대중의 분노에서 나오지만, 유능한 정부를 탄생시키는 힘은 결국 철저하게 기획된 대안에서만 나온다."
+    },
+    {
+      "kind": "기고",
+      "outlet": "시민일보",
+      "date": "2026-08-19",
+      "title": "각자의 셈법에 춤추는 한반도, 무기력한 보수는 어디에 있는가",
+      "url": "https://www.siminilbo.co.kr/news/newsview.php?ncode=1160272478217225",
+      "quote": "판을 제대로 읽으려면 워싱턴, 평양, 서울이 각각 쥐고 있는 주판알을 따로 떼어 냉정하게 들여다보아야 한다."
+    },
+    {
+      "kind": "방송",
+      "outlet": "펜앤마이크",
+      "date": "2026-07-29",
+      "title": "“빚투 권한 X 나와!”…최악 폭락 1000조 증발 / 망국의 좌파들…재생에너지 고속도로 만든다",
+      "url": "https://www.pennmike.com/news/articleView.html?idxno=124682",
+      "note": "주현철 변호사의 경제포커스"
+    },
+    {
+      "kind": "방송",
+      "outlet": "펜앤마이크",
+      "date": "2026-07-22",
+      "title": "제대로 터진 이재명의 근저당 부메랑 / 코스피, 비트코인 보다 위험해진 이유",
+      "url": "https://www.pennmike.com/news/articleView.html?idxno=124209",
+      "note": "주현철의 경제포커스"
+    },
+    {
+      "kind": "방송",
+      "outlet": "펜앤마이크",
+      "date": "2026-07-15",
+      "title": "망언 터진 초과이윤 배분 토론회…주주들 분노 / 미국에선 이랬다간 대통령도 당장 탄핵감",
+      "url": "https://www.pennmike.com/news/articleView.html?idxno=123795",
+      "note": "주현철의 경제포커스"
+    },
+    {
+      "kind": "인터뷰",
+      "outlet": "파이낸스투데이",
+      "date": "2026-07-10",
+      "title": "주현철 국민의힘 외신대변인 “보수 정당을 위해 헌신하겠습니다”",
+      "url": "https://www.fntoday.co.kr/news/articleView.html?idxno=387953"
+    },
+    {
+      "kind": "방송",
+      "outlet": "펜앤마이크",
+      "date": "2026-07-08",
+      "title": "코스피가 무너질 수 밖에 없는 이유 / 美연준의 금리인상…한국에 지옥문이 열린다",
+      "url": "https://www.pennmike.com/news/articleView.html?idxno=123386",
+      "note": "주현철의 경제포커스"
+    },
+    {
+      "kind": "기고",
+      "outlet": "시민일보",
+      "date": "2026-07-05",
+      "title": "공익의 숭고함과 사익의 존중, 잃어버린 균형을 찾아서",
+      "url": "https://www.siminilbo.co.kr/news/newsview.php?ncode=1160271320982069",
+      "quote": "이제는 공익적 삶의 숭고함과 사익적 삶이 가지는 건강한 욕망 사이에서 냉철하게 각자의 장단점을 직시하고, 그 밸런스를 다시 찾아야 할 국가적 중대 기로에 섰다."
+    },
+    {
+      "kind": "기고",
+      "outlet": "시민일보",
+      "date": "2026-07-01",
+      "title": "투쟁을 현금으로 정산하겠다는 좌파의 천박한 ‘매표 철학’",
+      "url": "https://www.siminilbo.co.kr/news/newsview.php?ncode=1160286705422650",
+      "quote": "공동체를 위한 희생은 그 자체로 숭고해야 한다."
+    },
+    {
+      "kind": "방송",
+      "outlet": "펜앤마이크",
+      "date": "2026-07-01",
+      "title": "제2의 IMF 온다…BIS, Ai 버블 붕괴 경고 / 국민연금 74조 매도 시작…환율 1559원 돌파",
+      "url": "https://www.pennmike.com/news/articleView.html?idxno=123013",
+      "note": "앵커초대석"
+    },
+    {
+      "kind": "기고",
+      "outlet": "시민일보",
+      "date": "2026-06-28",
+      "title": "홍준표의 사원(私怨)과 국가의 명운",
+      "url": "https://www.siminilbo.co.kr/news/newsview.php?ncode=1160263361437119",
+      "quote": "국가라는 영토와 공동체가 무너지면 그 어떤 정치적 미래도 신기루에 불과하다."
+    },
+    {
+      "kind": "보도",
+      "outlet": "파이낸스투데이",
+      "date": "2026-06-19",
+      "title": "주현철 국힘 대변인 “우파 향한 ‘극우’ 낙인은 얄팍한 프레임… 본질은 좌파의 체제 폭주”",
+      "url": "https://www.fntoday.co.kr/news/articleView.html?idxno=386648"
+    },
+    {
+      "kind": "인터뷰",
+      "outlet": "여성경제신문",
+      "date": "2026-03-13",
+      "title": "“혁신 외치는데 통화정책 없다”···주현철이 본 스테이블코인 빈칸",
+      "url": "https://www.womaneconomy.co.kr/news/articleView.html?idxno=250912"
+    },
+    {
+      "kind": "보도",
+      "outlet": "동아일보",
+      "date": "2025-05-17",
+      "title": "각 캠프 ‘통상책사’는… 이재명-김현종, 김문수-주현철, 이준석-정영록",
+      "url": "https://v.daum.net/v/20250517014212555"
+    },
+    {
+      "kind": "보도",
+      "outlet": "머니투데이",
+      "date": "2025-04-27",
+      "title": "김문수 캠프, 조승환 의원·김은희 전 의원·주현철 변호사 합류",
+      "url": "https://news.mt.co.kr/mtview.php?no=2025042713545265000"
+    },
+    {
+      "kind": "인터뷰",
+      "outlet": "여성경제신문",
+      "date": "2025-03-04",
+      "title": "길 잃은 나침반 韓 증시···잃어버린 ‘꿈’ 되찾으려면",
+      "url": "https://www.womaneconomy.co.kr/news/articleView.html?idxno=231905"
+    },
+    {
+      "kind": "인터뷰",
+      "outlet": "CBS 김현정의 뉴스쇼",
+      "date": "2024-12-26",
+      "title": "“반전에 반전 권도형, 결국 미국서 100년형 받을 것”",
+      "url": "https://m.nocutnews.co.kr/news/amp/6267258"
+    },
+    {
+      "kind": "토론회",
+      "outlet": "이투데이",
+      "date": "2024-06-27",
+      "title": "국회에 모인 가상자산 전문가들…“1단계법으로 이용자 보호 두터워질 것”",
+      "note": "국회 토론회 지정토론",
+      "url": "https://www.etoday.co.kr/news/view/2374335"
+    },
+    {
+      "kind": "기고",
+      "outlet": "핀테크투데이",
+      "date": "2024-05-06",
+      "title": "가상자산, 결국은 시장이다",
+      "url": "https://kbipa.org/main/sub.html?Mode=view&bCate=&boardID=www14&key=&keyfield=&num=1191&page="
+    },
+    {
+      "kind": "인터뷰",
+      "outlet": "한국경제",
+      "date": "2024-03-07",
+      "title": "주현철 변호사 “1000조 가상자산, 무법 상황 방치하면 제2의 테라 사태”",
+      "url": "https://www.hankyung.com/article/2024030750621"
+    },
+    {
+      "kind": "토론회",
+      "outlet": "이코노미조선",
+      "date": "2024-01-29",
+      "title": "“비트코인 막을 수 없는 흐름…국내 당국, ETF 승인 논의 놓쳐”",
+      "note": "2024 가상자산 콘퍼런스 패널 토의 좌장",
+      "url": "https://economychosun.com/site/data/html_dir/2024/01/28/2024012800024.html"
+    },
+    {
+      "kind": "토론회",
+      "outlet": "조선비즈",
+      "date": "2023",
+      "title": "“가상자산 업계, 정보 비대칭성 해소하고 자정 능력 키워야”",
+      "url": "https://e.chosunbiz.com/%EA%B0%80%EC%83%81%EC%9E%90%EC%82%B0-2023-%EA%B0%80%EC%83%81%EC%9E%90%EC%82%B0-%EC%97%85%EA%B3%84-%EC%A0%95%EB%B3%B4-%EB%B9%84%EB%8C%80%EC%B9%AD%EC%84%B1-%ED%95%B4%EC%86%8C%ED%95%98/",
+      "note": "조선비즈 2023 가상자산 콘퍼런스 패널 토의 좌장"
+    },
+    {
+      "kind": "인터뷰",
+      "outlet": "블루밍비트",
+      "date": "2022-07-18",
+      "title": "尹 인수위 출신 변호사 “가상자산 업계는 방치 수준…증권형 코인 가이드 시급”",
+      "url": "https://bloomingbit.io/feed/news/30667"
+    }
+  ]
+}

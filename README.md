@@ -23,3 +23,6 @@ Only photos of the site's owner, or photos with no people, are used. The policy 
 - `images/blockchain.jpg`: https://www.pexels.com/photo/30547618/
 - `images/data.jpg`: https://www.pexels.com/photo/17489160/
 - `images/ai-mind.jpg`: https://www.pexels.com/photo/17483869/
+- `images/assembly.jpg`: https://www.pexels.com/photo/15375820/
+- `images/future.jpg`: https://www.pexels.com/photo/620530/
+- `images/dog.jpg`: https://www.pexels.com/photo/15275178/
