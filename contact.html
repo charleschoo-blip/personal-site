@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact – Your Name</title>
+  <meta name="description" content="Send a message to Your Name.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="contact.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="name" href="index.html">Your Name</a>
+    <nav aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html" aria-current="page">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="intro">
+      <h1>Contact</h1>
+      <p>Send me a message here, or email <a href="mailto:you@example.com">you@example.com</a>.</p>
+    </section>
+
+    <!-- Replace YOUR_FORM_ID with your Formspree form ID. See README.md. -->
+    <form id="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="post">
+      <div>
+        <label for="name">Name</label>
+        <input id="name" name="name" autocomplete="name" required aria-describedby="name-error">
+        <p class="error" id="name-error"></p>
+      </div>
+      <div>
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error">
+        <p class="error" id="email-error"></p>
+      </div>
+      <div>
+        <label for="message">Message</label>
+        <textarea id="message" name="message" required aria-describedby="message-error"></textarea>
+        <p class="error" id="message-error"></p>
+      </div>
+      <!-- Hidden from people; bots that fill it in are filtered out. -->
+      <div class="trap" aria-hidden="true">
+        <input name="_gotcha" tabindex="-1" autocomplete="off" aria-label="Leave empty">
+      </div>
+      <button type="submit">Send message</button>
+      <p class="status" id="form-status" role="status"></p>
+    </form>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 Your Name</p>
+    <p><a href="mailto:you@example.com">you@example.com</a></p>
+  </footer>
+</body>
+</html>
