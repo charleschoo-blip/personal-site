@@ -405,3 +405,6 @@ body{line-height:1.75}
   .with-photo{grid-template-columns:minmax(0,1fr)}
   .portrait{width:200px}
 }
+.meet{grid-template-columns:130px minmax(0,1fr)}
+.meet img{width:130px;max-width:130px}
+@media(max-width:760px){.meet{grid-template-columns:minmax(0,1fr)}.meet img{width:min(130px,44vw);max-width:130px}}
