@@ -22,7 +22,8 @@ KST = datetime.timezone(datetime.timedelta(hours=9))
 def latest(channel):
     """The channel's newest videos (YouTube gives up to 15)."""
     url = f"https://www.youtube.com/feeds/videos.xml?channel_id={channel}"
-    with urllib.request.urlopen(url, timeout=30) as reply:
+    request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; RSS reader)"})
+    with urllib.request.urlopen(request, timeout=30) as reply:
         feed = ET.fromstring(reply.read())
     videos = []
     for entry in feed.findall("a:entry", NS):
@@ -62,9 +63,16 @@ def main():
     path = ROOT / "youtube.json"
     data = json.loads(path.read_text("utf-8"))
     guest = data["guest"]
-    own = latest(data["channel"])
+    try:
+        own = latest(data["channel"])
+        guest_videos = latest(guest["channel"])
+    except (OSError, ET.ParseError) as error:
+        # YouTube sometimes answers its feed with 503. Keep the site as it is
+        # and let the press update publish instead of failing the whole run.
+        print(f"::warning::YouTube feed could not be read: {error}")
+        return
     saved = {v["id"]: v for v in data["guest_videos"]}
-    saved.update({v["id"]: v for v in latest(guest["channel"]) if guest["keyword"] in v["title"]})
+    saved.update({v["id"]: v for v in guest_videos if guest["keyword"] in v["title"]})
     # Videos saved before this script existed have no date. They stay in their
     # newest-first order, below the dated ones (sorted() keeps the order of ties).
     data["guest_videos"] = sorted(saved.values(), key=lambda v: v["date"], reverse=True)
