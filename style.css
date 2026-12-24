@@ -329,3 +329,5 @@ body.speech-popup-open .music-player { visibility: hidden; }
 }
 
 .mid-photo{max-width:520px;margin:36px auto;text-align:center}.mid-photo img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 50%;border-radius:8px;border-bottom:4px solid var(--red)}.mid-photo figcaption{margin-top:12px;color:var(--muted);font-size:15px}
+
+.family-photos{max-width:560px;margin:36px auto;text-align:center}.family-photos div{display:grid;grid-template-columns:1fr 1fr;gap:16px}.family-photos img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:8px;border-bottom:4px solid var(--red)}.family-photos figcaption{margin-top:12px;color:var(--muted);font-size:15px}
