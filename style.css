@@ -327,3 +327,5 @@ body.speech-popup-open .music-player { visibility: hidden; }
   .speech-popup-frame-vertical { width: min(320px, 100%, calc((100dvh - 340px) * 0.45)); min-width: 144px; }
   .speech-sound-button { font-size: 23px; min-height: 72px; }
 }
+
+.mid-photo{max-width:520px;margin:36px auto;text-align:center}.mid-photo img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 50%;border-radius:8px;border-bottom:4px solid var(--red)}.mid-photo figcaption{margin-top:12px;color:var(--muted);font-size:15px}
