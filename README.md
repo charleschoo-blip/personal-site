@@ -3,6 +3,7 @@
 Plain HTML, CSS and JavaScript, with no build step. Pushing to `main` updates https://charleschoo-blip.github.io/personal-site/.
 
 - Text: edit the `.html` files.
+- 정치 소신: add each new piece as an `<article>` at the top of `beliefs.html`, and update the teaser in `index.html`.
 - Colours: the top of `style.css`. Most have a light and a dark value.
 - Font: Pretendard, self-hosted in `fonts/` (licence alongside).
 
@@ -31,5 +32,6 @@ Only photos of the site's owner, or photos in which nobody can be recognised, ar
 - `images/assembly.jpg`: https://www.pexels.com/photo/15375820/
 - `images/future.jpg`: https://www.pexels.com/photo/620530/
 - `images/dog.jpg`: https://www.pexels.com/photo/15275178/
+- `images/river.jpg`: https://www.pexels.com/photo/23093200/
 
 `images/share.jpg` is the picture shown when the link is shared.
