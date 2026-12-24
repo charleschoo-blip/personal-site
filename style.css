@@ -74,6 +74,8 @@ nav { display: flex; gap: 24px; }
 /* Page sections */
 .intro { padding: clamp(32px, 6vw, 72px) 0 clamp(32px, 5vw, 56px); }
 .intro p { margin: 20px 0 0; max-width: 54ch; font-size: 19px; color: var(--muted); }
+.with-photo { display: flex; justify-content: space-between; align-items: center; gap: 32px 48px; }
+.portrait { flex: none; width: 220px; height: auto; border-radius: 4px; }
 .picture { display: block; width: 100%; height: clamp(220px, 38vw, 380px); }
 .section {
   display: grid;
@@ -121,6 +123,11 @@ button {
 button:hover { filter: brightness(1.1); }
 button:disabled { opacity: 0.6; cursor: default; }
 .trap { position: absolute; left: -9999px; }
+
+@media (max-width: 760px) {
+  .with-photo { flex-direction: column-reverse; align-items: flex-start; }
+  .portrait { width: 150px; }
+}
 
 @media (max-width: 640px) {
   .section { grid-template-columns: minmax(0, 1fr); }
