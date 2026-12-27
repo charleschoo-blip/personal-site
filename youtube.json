@@ -18,11 +18,6 @@
       "date": ""
     },
     {
-      "id": "7wgjIaUuP-k",
-      "title": "주현철LIVE:부정선거 실체 밝혀라! 선관위 특검 연장하고 한덕수 석방해야",
-      "date": ""
-    },
-    {
       "id": "4J3afkuwN1c",
       "title": "주현철 라이브 : 올공 재검표 드디어 시작…11월 여야 정치 판세는?",
       "date": ""
@@ -33,33 +28,13 @@
       "date": ""
     },
     {
-      "id": "skUQkl9GiIQ",
-      "title": "주현철 LIVE: 단일ETF 끝나자마자 폭락? 민주당 신천지 수사시 이재명 탄핵",
-      "date": ""
-    },
-    {
-      "id": "9uGyQogMDv8",
-      "title": "주현철LIVE: 오세훈 재판결과 충격, 이재명 친중 급속도",
-      "date": ""
-    },
-    {
-      "id": "fr7XEYqI77Y",
-      "title": "주현철 LIVE 박진영 국감 출석 / 좌파와의 문화전쟁 그리고 역사전쟁",
-      "date": ""
-    },
-    {
       "id": "itsLxms3MQk",
       "title": "주현철 LIVE: 장동혁,이재명,이진숙, 김태규 등 정치계 현안에 대한 냉정한 분석(8월24일)",
       "date": ""
     },
     {
-      "id": "hLBlgpNWxW0",
-      "title": "주현철 LIVE: 민주당 분당 확정적+이재명 밑장빼기에 조국 분노+국힘 최신 뉴스",
-      "date": ""
-    },
-    {
       "id": "vbG4gg27bMM",
-      "title": "주현철 LIVE : 충격적인 정치계 현안에 대한 냉정한 분석(8월18일)",
+      "title": "주현철 LIVE: 정치 현안 냉정한 분석 (8월 18일)",
       "date": ""
     },
     {
@@ -69,7 +44,7 @@
     },
     {
       "id": "Ge_1ZJWWgxY",
-      "title": "[주현철 브리핑] 국힘 윤리위원 명단 노출, 휴전선 불침번 CCTV 대체, 코스피 이대로 괜찮은가?",
+      "title": "[주현철 브리핑] 국민의힘 윤리위원회, 휴전선 경계, 코스피 점검",
       "date": ""
     },
     {
@@ -80,11 +55,6 @@
     {
       "id": "ABBEYHoDwBU",
       "title": "주현철 LIVE : 장동혁과 TK의 연합전선 성공할까?",
-      "date": ""
-    },
-    {
-      "id": "Hu33T3MpUoA",
-      "title": "주현철 LIVE: 선관위 특검, 부정선거, 탄핵 가능성, 그리고 차기 정권",
       "date": ""
     },
     {
@@ -103,16 +73,6 @@
       "date": ""
     },
     {
-      "id": "wkvr7WrPCnc",
-      "title": "윤석열 정부 시절 공무원들이 얼마나 쓰레기였냐면.. [주현철]",
-      "date": ""
-    },
-    {
-      "id": "knKcdfVQpcA",
-      "title": "조경태, 권영진을 반드시 징계해야 하는 이유 [주현철]",
-      "date": ""
-    },
-    {
       "id": "mttBkA3wGDI",
       "title": "\"올공을 보면 총선 전략의 답이 있습니다\" 주현철의 정권교체 플랜은?",
       "date": ""
@@ -122,5 +82,27 @@
       "title": "[주현철 특집2] 사관학교 통합, 광주 반도체 투자, 투표지 논란 무엇이 문제인가?",
       "date": ""
     }
-  ]
+  ],
+  "hidden_ids": [
+    "1NP-DigXUQw",
+    "7wgjIaUuP-k",
+    "9uGyQogMDv8",
+    "ERXWiLuNRzI",
+    "Hu33T3MpUoA",
+    "XQd5j0RMubo",
+    "fr7XEYqI77Y",
+    "hLBlgpNWxW0",
+    "knKcdfVQpcA",
+    "lXQ1BEFUQxs",
+    "rmseDwh7qyQ",
+    "skUQkl9GiIQ",
+    "ud9VVbQYOk8",
+    "wkvr7WrPCnc"
+  ],
+  "title_overrides": {
+    "INkR4-gpo7I": "채널 소개 영상",
+    "uPKlsSK2yIc": "국정감사, 무엇을 남겼나",
+    "vbG4gg27bMM": "주현철 LIVE: 정치 현안 냉정한 분석 (8월 18일)",
+    "Ge_1ZJWWgxY": "[주현철 브리핑] 국민의힘 윤리위원회, 휴전선 경계, 코스피 점검"
+  }
 }

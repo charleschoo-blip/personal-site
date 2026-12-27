@@ -71,8 +71,18 @@ def main():
         # and let the press update publish instead of failing the whole run.
         print(f"::warning::YouTube feed could not be read: {error}")
         return
-    saved = {v["id"]: v for v in data["guest_videos"]}
-    saved.update({v["id"]: v for v in guest_videos if guest["keyword"] in v["title"]})
+    # Owner-curated: hidden videos stay off the site and softened display
+    # titles survive the automatic refresh.
+    hidden = set(data.get("hidden_ids", []))
+    overrides = data.get("title_overrides", {})
+
+    def curate(videos):
+        return [{**v, "title": overrides.get(v["id"], v["title"])}
+                for v in videos if v["id"] not in hidden]
+
+    own = curate(own)
+    saved = {v["id"]: v for v in curate(data["guest_videos"])}
+    saved.update({v["id"]: v for v in curate(guest_videos) if guest["keyword"] in v["title"]})
     # Videos saved before this script existed have no date. They stay in their
     # newest-first order, below the dated ones (sorted() keeps the order of ties).
     data["guest_videos"] = sorted(saved.values(), key=lambda v: v["date"], reverse=True)
